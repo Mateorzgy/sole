@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FAF7EC;
+  --color-cream-elevated: #FFFDF6;
+  --color-sand: #EFE9D5;
+  --color-sand-strong: #E3DAC0;
+  --color-espresso: #3D2218;
+  --color-espresso-deep: #2B160F;
+  --color-cocoa: #6B5044;
+  --color-muted: #967D70;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF7EC;
+    color: #3D2218;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom Espresso Range Slider */
+input[type="range"].sole-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #E3DAC0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sole-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FAF7EC;
+  border: 3.5px solid #3D2218;
+  box-shadow: 0 3px 10px rgba(61, 34, 24, 0.22);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].sole-slider::-webkit-slider-thumb:hover,
+input[type="range"].sole-slider::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+  background: #FFFDF6;
+}
+
+input[type="range"].sole-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FAF7EC;
+  border: 3.5px solid #3D2218;
+  box-shadow: 0 3px 10px rgba(61, 34, 24, 0.22);
+  transition: transform 150ms ease;
+}
+
+/* Subtle horizontal scrollbar hide for day & hour strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(61, 34, 24, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(61, 34, 24, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.8s ease-in-out infinite;
+}
+
+.animate-pulse-espresso {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
